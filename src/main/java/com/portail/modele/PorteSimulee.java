@@ -28,7 +28,7 @@ public class PorteSimulee implements PorteCommande{
 
         // 4. Mouvement terminé : le portail est ouvert
         this.etat = EtatPorte.OUVERT;
-        System.out.println("Le portail est ouvert.");
+        System.out.println("Le port-5ail est ouvert.");
     }
 
     @Override
