@@ -26,6 +26,13 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/index.html").permitAll()
                         .requestMatchers("/auth/**").permitAll()
+
+                        // L'historique : réservé aux ADMIN
+                        .requestMatchers("/portail/historique").hasRole("ADMIN")
+                        // Le reste du portail (ouvrir, fermer, état) : tout utilisateur connecté
+                        .requestMatchers("/portail/**").authenticated()
+                        // Gestion des comptes : réservée aux ADMIN
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 // On insère notre filtre AVANT le filtre d'authentification standard
