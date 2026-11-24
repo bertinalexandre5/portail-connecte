@@ -1,0 +1,451 @@
+:root {
+    --deep: #06668C;
+    --blue: #427AA1;
+    --mist: #EBF2FA;
+    --green: #679436;
+    --lime: #A4BD01;
+    --texte: #243642;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--mist);
+    color: var(--texte);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+}
+
+.app {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Un élément caché ne s'affiche pas. « !important » évite qu'une règle plus bas, comme le « display: flex »
+   du bouton de menu, ne le réaffiche malgré la classe. */
+.cache { display: none !important; }
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--deep);
+    outline-offset: 2px;
+}
+
+/* ---------- En-tête et menu burger ---------- */
+.brand {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: var(--deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.logo svg { width: 24px; height: 24px; }
+
+.brand .titres { flex: 1; min-width: 0; }
+
+.brand h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--deep);
+    font-size: 21px;
+    line-height: 1.1;
+}
+
+.brand .lieu {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.btn-menu {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 1.5px solid #d4e0ec;
+    border-radius: 13px;
+    color: var(--deep);
+    cursor: pointer;
+}
+
+.btn-menu svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 10;
+    min-width: 250px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 8px;
+    box-shadow: 0 14px 34px rgba(6, 102, 140, .2);
+}
+
+.menu-profil {
+    padding: 10px 12px 12px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #dde7f1;
+    font-size: 12px;
+    color: var(--blue);
+}
+
+.menu-profil strong {
+    display: block;
+    font-size: 15px;
+    color: var(--deep);
+}
+
+.menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texte);
+    cursor: pointer;
+}
+
+.menu button:hover,
+.menu button:focus-visible { background: var(--mist); }
+
+.menu .sortie { color: #c0392b; }
+
+/* ---------- Écran de connexion ---------- */
+.login {
+    margin-top: 40px;
+    background: #fff;
+    border-radius: 22px;
+    padding: 30px 26px;
+    box-shadow: 0 14px 34px rgba(6, 102, 140, .1);
+}
+
+.login h2,
+dialog h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    color: var(--deep);
+    margin-bottom: 4px;
+}
+
+.intro {
+    font-size: 13px;
+    color: var(--blue);
+    margin-bottom: 22px;
+}
+
+.champ { margin-bottom: 16px; }
+
+.champ label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue);
+    margin-bottom: 6px;
+}
+
+.champ input {
+    width: 100%;
+    border: 1.5px solid #d4e0ec;
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--texte);
+}
+
+.champ input:focus {
+    outline: none;
+    border-color: var(--deep);
+}
+
+.aide {
+    font-size: 12px;
+    color: #8aa0b3;
+    margin-top: 5px;
+}
+
+.btn-login {
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 15px 0;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    background: var(--deep);
+    color: #fff;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.btn-login:disabled { opacity: .6; cursor: not-allowed; }
+
+.erreur {
+    color: #c0392b;
+    font-size: 13px;
+    margin-top: 14px;
+    min-height: 18px;
+}
+
+.erreur.succes { color: var(--green); }
+.erreur.info { color: var(--blue); }
+
+/* ---------- Écran portail ---------- */
+.statecard {
+    margin: 26px 0 22px;
+    border-radius: 24px;
+    padding: 30px 24px;
+    text-align: center;
+    background: linear-gradient(150deg, var(--deep), #08557a);
+    box-shadow: 0 14px 34px rgba(6, 102, 140, .26);
+}
+
+.statecard .lab {
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #a9d2e6;
+}
+
+.statecard .val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 8px;
+}
+
+/* ---------- Dessin du portail ---------- */
+/* Dessin au trait, blanc sur le fond bleu de la carte */
+.dessin-portail {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    margin: 10px auto 0;
+    fill: none;
+    stroke: #fff;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dessin-portail .sol             { stroke: rgba(255, 255, 255, .3); stroke-width: 1; }
+.dessin-portail .poteau-corps    { fill: rgba(255, 255, 255, .06); stroke-width: 1.4; }
+.dessin-portail .poteau-chapeau  { fill: rgba(255, 255, 255, .16); stroke-width: 1.4; }
+.dessin-portail .joint           { stroke: rgba(255, 255, 255, .28); stroke-width: 1; }
+
+/* Pièces des battants (leurs formes sont calculées par app.js) */
+.dessin-portail .cadre           { fill: rgba(255, 255, 255, .1); stroke-width: 1.6; }
+.dessin-portail .lame            { stroke: rgba(255, 255, 255, .7); stroke-width: 1.1; }
+.dessin-portail .poignee         { stroke-width: 2.6; }
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 15px;
+    border-radius: 999px;
+}
+
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+.pill.service   { background: rgba(164, 189, 1, .22);  color: var(--lime); }
+.pill.service .dot { background: var(--lime); animation: pulse 2s infinite; }
+.pill.repos     { background: rgba(255, 255, 255, .16); color: #cfe4f0; }
+.pill.repos .dot   { background: #cfe4f0; }
+.pill.mouvement { background: rgba(255, 255, 255, .16); color: #fff; }
+.pill.mouvement .dot { background: #fff; animation: pulse 1s infinite; }
+
+@keyframes pulse {
+    70%  { box-shadow: 0 0 0 8px rgba(164, 189, 1, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(164, 189, 1, 0); }
+}
+
+.btns { display: flex; gap: 13px; }
+
+.btn {
+    flex: 1;
+    border: none;
+    border-radius: 16px;
+    padding: 17px 0;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform .08s, opacity .2s;
+}
+
+.btn:active { transform: scale(.97); }
+
+.btn.open {
+    background: var(--green);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(103, 148, 54, .3);
+}
+
+.btn.close {
+    background: #fff;
+    color: var(--blue);
+    border: 1.5px solid #d4e0ec;
+}
+
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.histo { margin-top: 30px; }
+
+.histo .ht {
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--blue);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.ev {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #dde7f1;
+}
+
+.ev .tag { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+.ev .tag.OUVERTURE { background: var(--green); }
+.ev .tag.FERMETURE { background: var(--blue); }
+.ev .qui { font-weight: 700; font-size: 14px; color: var(--deep); }
+.ev .act { font-size: 14px; flex: 1; color: #5a6b78; }
+.ev .tm { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8aa0b3; }
+
+.vide { color: #9db1c2; font-size: 14px; padding: 16px 0; }
+
+/* ---------- Boîtes de dialogue ---------- */
+dialog {
+    /* La règle « * { margin: 0 } » plus haut supprimerait le centrage automatique du navigateur */
+    margin: auto;
+    border: none;
+    border-radius: 22px;
+    padding: 26px;
+    width: min(92vw, 420px);
+    max-height: 90vh;
+    overflow: auto;
+    color: var(--texte);
+    box-shadow: 0 24px 60px rgba(6, 102, 140, .3);
+}
+
+dialog::backdrop { background: rgba(6, 40, 60, .45); }
+
+dialog .intro { margin-top: 4px; }
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.actions .btn-login { flex: 1; margin-top: 0; }
+
+.btn-secondaire {
+    border: 1.5px solid #d4e0ec;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--blue);
+    padding: 15px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.secret {
+    display: block;
+    margin: 14px 0 6px;
+    padding: 16px 10px;
+    border-radius: 12px;
+    background: var(--mist);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 19px;
+    letter-spacing: .04em;
+    text-align: center;
+    word-break: break-all;
+    user-select: all;
+}
+
+/* ---------- Gestion des comptes ---------- */
+.ligne-compte {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 0;
+    border-bottom: 1px solid #dde7f1;
+}
+
+.ligne-compte .nom { font-weight: 700; color: var(--deep); }
+.ligne-compte .detail { font-size: 12px; color: #8aa0b3; word-break: break-all; }
+
+.badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--mist);
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.badge.alerte { background: #fbe9e7; color: #c0392b; }
+
+.actions-compte { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.mini {
+    border: 1.5px solid #d4e0ec;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--blue);
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mini.danger { color: #c0392b; border-color: #f0c9c4; }

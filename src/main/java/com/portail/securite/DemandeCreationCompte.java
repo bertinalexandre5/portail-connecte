@@ -1,44 +1,9 @@
 package com.portail.securite;
 
-import com.portail.modele.Role;
+import java.time.LocalDate;
 
-// Transporte les infos d'un nouveau compte, envoyées par l'admin
-public class DemandeCreationCompte {
-
-    private String email;
-    private String pseudo;
-    private String motDePasse;
-    private Role role;
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getPseudo() {
-        return pseudo;
-    }
-
-    public void setPseudo(String pseudo) {
-        this.pseudo = pseudo;
-    }
-
-    public String getMotDePasse() {
-        return motDePasse;
-    }
-
-    public void setMotDePasse(String motDePasse) {
-        this.motDePasse = motDePasse;
-    }
-
-    public Role getRole() {
-        return role;
-    }
-
-    public void setRole(Role role) {
-        this.role = role;
-    }
+// Ce que l'administrateur envoie pour créer un compte. Le rôle et le mot de passe n'en font pas partie :
+// le compte est toujours « utilisateur » et son mot de passe provisoire est fabriqué par le serveur.
+// valableJusquAu (facultatif) : dernier jour où le compte peut se connecter, par exemple pour un invité.
+public record DemandeCreationCompte(String email, String pseudo, LocalDate valableJusquAu) {
 }
