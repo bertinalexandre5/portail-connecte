@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Secrets locaux (identifiants de la base pour docker-compose) ###
+.env

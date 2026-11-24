@@ -1,0 +1,23 @@
+# Base PostgreSQL pour le développement local : docker compose up -d
+# Les identifiants viennent du fichier .env (voir .env.example), jamais écrits ici.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: portail-db
+    environment:
+      POSTGRES_DB: portail
+      POSTGRES_USER: ${DB_USER:?Définir DB_USER dans le fichier .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Définir DB_PASSWORD dans le fichier .env}
+    ports:
+      # Accessible uniquement depuis cette machine (pas depuis le réseau local)
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - portail-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d portail"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  portail-db-data:
