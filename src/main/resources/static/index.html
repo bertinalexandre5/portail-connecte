@@ -92,6 +92,13 @@
         <div class="histo cache" id="bloc-histo">
             <div class="ht">Historique</div>
             <div id="historique"></div>
+            <!-- Les actions plus anciennes : cachées tant que la flèche n'est pas dépliée -->
+            <div id="historique-ancien" class="cache"></div>
+            <button class="histo-plus cache" id="btn-histo-plus" type="button"
+                    aria-expanded="false" aria-controls="historique-ancien">
+                <span id="libelle-histo-plus"></span>
+                <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
         </div>
     </div>
 

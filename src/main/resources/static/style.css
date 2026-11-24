@@ -355,6 +355,50 @@ dialog h2 {
 
 .vide { color: #9db1c2; font-size: 14px; padding: 16px 0; }
 
+/* Les actions plus anciennes : une zone qui défile plutôt qu'une page interminable */
+#historique-ancien {
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+/* Laisse la place de la barre de défilement, pour qu'elle ne recouvre pas les heures ;
+   les deux listes ont la même marge pour que les heures restent alignées */
+#historique,
+#historique-ancien {
+    padding-right: 12px;
+}
+
+.histo-plus {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px 0;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+    cursor: pointer;
+}
+
+.chevron {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .2s;
+}
+
+/* La flèche pointe vers le haut quand la liste est dépliée */
+.histo-plus[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+
 /* ---------- Boîtes de dialogue ---------- */
 dialog {
     /* La règle « * { margin: 0 } » plus haut supprimerait le centrage automatique du navigateur */

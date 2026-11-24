@@ -25,6 +25,10 @@ let profil = null;
 // Vrai tant que le mot de passe provisoire n'a pas été remplacé : la boîte de dialogue ne peut pas être fermée
 let changementObligatoire = false;
 
+// Nombre d'événements toujours visibles dans l'historique ; les suivants (50 au plus) se déplient
+const NOMBRE_RECENTS = 5;
+let historiqueDeploye = false;
+
 // ---------- Utilitaires ----------
 
 // Les textes viennent toujours de textContent : jamais de HTML construit à partir de données reçues
@@ -300,7 +304,8 @@ function deconnecter(message) {
     changementObligatoire = false;
     document.querySelectorAll('dialog[open]').forEach((dialogue) => dialogue.close());
     appliquerProfil();
-    $('historique').replaceChildren();
+    historiqueDeploye = false;
+    afficherHistorique([]);
     afficherEtat('');
     afficherEcranConnexion(message);
 }
@@ -407,29 +412,53 @@ async function chargerHistorique() {
     }
 
     // Le serveur renvoie déjà les événements du plus récent au plus ancien
-    const evenements = await reponse.json();
-    const liste = $('historique');
-    liste.replaceChildren();
+    afficherHistorique(await reponse.json());
+}
+
+function creerLigneHistorique(evenement) {
+    const action = creer('span', 'act', evenement.typeAction === 'OUVERTURE' ? 'Ouverture' : 'Fermeture');
+    if (evenement.auteur) {
+        action.append(document.createTextNode(' par '), creer('span', 'qui', evenement.auteur));
+    }
+
+    const ligne = creer('div', 'ev');
+    ligne.append(
+        creer('span', 'tag ' + evenement.typeAction),
+        action,
+        creer('span', 'tm', formatHeure.format(new Date(evenement.dateHeure)))
+    );
+    return ligne;
+}
+
+// Les 5 derniers événements sont toujours visibles ; les plus anciens se déplient avec la flèche
+function afficherHistorique(evenements) {
+    const recents = $('historique');
+    const anciens = $('historique-ancien');
+    recents.replaceChildren();
+    anciens.replaceChildren();
 
     if (evenements.length === 0) {
-        liste.append(creer('div', 'vide', 'Aucune activité pour le moment.'));
-        return;
+        recents.append(creer('div', 'vide', 'Aucune activité pour le moment.'));
     }
+    evenements.slice(0, NOMBRE_RECENTS).forEach((evenement) => recents.append(creerLigneHistorique(evenement)));
+    evenements.slice(NOMBRE_RECENTS).forEach((evenement) => anciens.append(creerLigneHistorique(evenement)));
 
-    for (const evenement of evenements) {
-        const action = creer('span', 'act', evenement.typeAction === 'OUVERTURE' ? 'Ouverture' : 'Fermeture');
-        if (evenement.auteur) {
-            action.append(document.createTextNode(' par '), creer('span', 'qui', evenement.auteur));
-        }
+    const nombreAnciens = evenements.length - NOMBRE_RECENTS;
+    $('btn-histo-plus').classList.toggle('cache', nombreAnciens <= 0);
+    $('libelle-histo-plus').textContent = nombreAnciens === 1
+        ? '1 action plus ancienne'
+        : nombreAnciens + ' actions plus anciennes';
+    appliquerDeploiementHistorique();
+}
 
-        const ligne = creer('div', 'ev');
-        ligne.append(
-            creer('span', 'tag ' + evenement.typeAction),
-            action,
-            creer('span', 'tm', formatHeure.format(new Date(evenement.dateHeure)))
-        );
-        liste.append(ligne);
-    }
+function appliquerDeploiementHistorique() {
+    $('historique-ancien').classList.toggle('cache', !historiqueDeploye);
+    $('btn-histo-plus').setAttribute('aria-expanded', String(historiqueDeploye));
+}
+
+function basculerHistorique() {
+    historiqueDeploye = !historiqueDeploye;
+    appliquerDeploiementHistorique();
 }
 
 async function envoyerAction(action) {
@@ -708,6 +737,7 @@ $('ecran-login').addEventListener('submit', seConnecter);
 $('btn-ouvrir').addEventListener('click', () => envoyerAction('ouvrir'));
 $('btn-fermer').addEventListener('click', () => envoyerAction('fermer'));
 
+$('btn-histo-plus').addEventListener('click', basculerHistorique);
 $('btn-menu').addEventListener('click', () => basculerMenu());
 $('menu').addEventListener('click', (evenement) => {
     const bouton = evenement.target.closest('[data-action]');
